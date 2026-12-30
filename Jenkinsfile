@@ -1,0 +1,50 @@
+pipeline {
+    agent any
+
+    environment {vim 
+        // Set the path to your Python executable
+        PYTHON_EXECUTABLE = '/usr/bin/python3'
+    }
+
+    stages {je
+        stage('Checkout') {
+            steps {
+                script {
+                    // Checkout the code from your Git repository
+                    checkout scm
+                }
+            }
+        }
+
+        stage('Install dependencies') {
+            steps {
+                script {
+                    // Create a virtual environment
+                    sh "$PYTHON_EXECUTABLE -m venv venv"
+                    sh '. venv/bin/activate' // Use dot instead of source
+                    sh 'pip install numpy scikit-learn'
+                }
+            }
+        }
+
+        stage('Run script') {
+            steps {
+                script {
+                    // Navigate to the src directory and run the script
+                    dir('my_ml_project/src') {
+                        sh "$PYTHON_EXECUTABLE my_ml_script.py"
+                    }
+                }
+            }
+        }
+    }
+
+    post {
+        always {
+            script {
+                // Clean up, deactivate virtual environment
+                sh 'deactivate || true'
+            }
+        }
+    }
+}
