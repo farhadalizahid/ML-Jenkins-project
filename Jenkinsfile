@@ -1,12 +1,12 @@
 pipeline {
     agent any
 
-    environment {vim 
+    environment {
         // Set the path to your Python executable
         PYTHON_EXECUTABLE = '/usr/bin/python3'
     }
 
-    stages {je
+    stages {
         stage('Checkout') {
             steps {
                 script {
